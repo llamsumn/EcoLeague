@@ -45,7 +45,7 @@ const COUNTRY_CODES = [
   { code: '+33', flag: '🇫🇷', label: 'FR' },
 ];
 
-const API_BASE = 'http://susapp-alb-1771842614.eu-north-1.elb.amazonaws.com';
+const API_BASE = 'http://localhost:8080';
 
 export default function SignupScreen() {
   const router = useRouter();

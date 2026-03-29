@@ -13,7 +13,10 @@ import {
 } from 'react-native';
 import axios from 'axios';
 
-const API_BASE = 'http://susapp-alb-1771842614.eu-north-1.elb.amazonaws.com';
+const API_BASE = 'http://localhost:8080';
+
+// Send cookies on every request (needed for HttpOnly JWT cookie)
+axios.defaults.withCredentials = true;
 
 // ─── Colors ──────────────────────────────────────────────────
 const C = {
@@ -58,20 +61,24 @@ export default function LoginScreen() {
       const res = await axios.post(
         `${API_BASE}/auth/login`,
         {
-          email: email.trim().toLowerCase(),
+          identifier: email.trim().toLowerCase(),
           password,
         },
         {
           headers: { 'Content-Type': 'application/json' },
           timeout: 10000,
+          withCredentials: true, // accept Set-Cookie from backend
         }
       );
 
-      // Store the JWT token for later use
+      // JWT comes via Set-Cookie (HttpOnly) — browser stores it automatically.
+      // If the backend also returns a token in the body, grab it as fallback.
       const token = res.data?.token || res.data?.access_token;
       if (token) {
         // TODO: persist token with Zustand / AsyncStorage
-        console.log('JWT received:', token);
+        console.log('JWT received in body:', token);
+      } else {
+        console.log('Login OK — JWT set via cookie');
       }
 
       router.replace('/(tabs)/impact');
