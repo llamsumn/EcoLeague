@@ -1,56 +1,84 @@
-# Welcome to your Expo app 👋
+# EcoLeague
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A gamified sustainability app that turns eco-friendly actions into a competitive, rewarding experience. Built for university campuses, EcoLeague lets students earn points by completing green actions, compete in faction-based "Dorm Wars," and redeem rewards from sustainable brands.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Verify** -- Scan QR codes at campus recycling bins and eco-stations to log sustainable actions and complete daily quests
+- **Impact** -- Track your tier progress (Silver/Gold/Platinum/Diamond), lifetime points, badges, and recent activity
+- **Community** -- Compete in seasonal Dorm Wars between campus factions, view friend leaderboards, and track rival alerts
+- **Shop** -- Redeem points for real sustainable rewards across categories like zero-waste home, personal care, sustainable tech, circular fashion, and digital experiences
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **Frontend:** React Native with [Expo](https://expo.dev) (SDK 55) and [Expo Router](https://docs.expo.dev/router/introduction/) (file-based routing)
+- **Backend:** REST API on `localhost:8080` with JWT cookie-based authentication
+- **Libraries:** Axios, React Query, React Navigation, Expo Camera
 
-   ```bash
-   npx expo start
-   ```
+## Getting Started
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Node.js (v18+)
+- [Expo CLI](https://docs.expo.dev/get-started/set-up-your-environment/)
+- iOS Simulator, Android Emulator, or the [Expo Go](https://expo.dev/go) app on your phone
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install and Run
 
 ```bash
-npm run reset-project
+npm install
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+From the Expo CLI menu:
+- Press **i** for iOS Simulator
+- Press **a** for Android Emulator
+- Press **w** for web browser
+- Scan the QR code with Expo Go on your device
 
-### Other setup steps
+### Backend
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The app expects a backend running at `http://localhost:8080`. See [IMPACT_API_SPEC.md](IMPACT_API_SPEC.md) for endpoint documentation.
 
-## Learn more
+## Project Structure
 
-To learn more about developing your project with Expo, look at the following resources:
+```
+src/
+  app/
+    _layout.tsx          # Root layout
+    login.tsx            # Login screen
+    signup.tsx           # Signup screen
+    index.tsx            # Entry redirect
+    (tabs)/
+      _layout.tsx        # Tab navigator (Verify, Impact, Community, Shop)
+      index.tsx          # Verify tab -- QR scanning & daily quests
+      impact/            # Impact tab -- profile, tiers, badges
+      community/         # Community tab -- leaderboards, wars, friends
+      shop/              # Shop tab -- rewards catalog
+  components/            # Shared UI components
+  constants/             # Theme and design tokens
+  hooks/                 # Custom hooks (color scheme, theming)
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## EAS Build
 
-## Join the community
+This project uses [EAS Build](https://docs.expo.dev/build/introduction/) for native builds. Build profiles are configured in `eas.json`:
 
-Join our community of developers creating universal apps.
+```bash
+# Development build
+eas build --profile development
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Production build
+eas build --profile production
+```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start Expo dev server |
+| `npm run ios` | Start on iOS Simulator |
+| `npm run android` | Start on Android Emulator |
+| `npm run web` | Start in web browser |
+| `npm run lint` | Run ESLint |
+| `npm run reset-project` | Reset to blank project |
